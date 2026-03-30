@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  
+  --brand-gold: #D4AF37;
+  --brand-pink: #FADADD;
+  --brand-beige: #F5F5DC;
+  --brand-dark: #2D2D2D;
+
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-luxury: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-gold: var(--brand-gold);
+  --color-pink: var(--brand-pink);
+  --color-beige: var(--brand-beige);
+  --color-brand-dark: var(--brand-dark);
+  
+  --font-sans: "Outfit", "Inter", sans-serif;
+  --font-serif: var(--font-playfair), serif;
+
+  --shadow-premium: var(--shadow-premium);
+  --shadow-luxury: var(--shadow-luxury);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+/* Custom Utilities */
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+/* Smooth transitions removed for selectivity */
+* {
+  @apply selection:bg-gold selection:text-white;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
