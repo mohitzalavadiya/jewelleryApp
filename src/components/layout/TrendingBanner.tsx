@@ -1,32 +1,26 @@
 import React from 'react';
 import Image from 'next/image';
-import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
 
 export const TrendingBanner = () => {
   return (
-    <section className="relative h-[500px] overflow-hidden">
-      <Image
-        src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=2000&auto=format&fit=crop"
-        alt="Trending Collection"
-        fill
-        className="object-cover"
-      />
-      <div className="absolute inset-0 bg-brand-dark/50" />
-      <div className="absolute inset-0 flex items-center justify-center text-center px-4">
-        <div className="max-w-3xl text-white">
-          <span className="text-gold font-bold uppercase tracking-[0.3em] mb-4 block">Limited Edition</span>
-          <h2 className="text-4xl lg:text-6xl font-bold uppercase tracking-widest mb-8">The Royal Wedding Collection</h2>
-          <p className="text-lg mb-10 text-gray-200 max-w-xl mx-auto">
-            Make your special day even more memorable with our exclusive range of kundan and temple jewellery.
-          </p>
-          <Link href="/category/necklaces">
-            <Button size="lg" className="bg-white text-brand-dark hover:bg-gold hover:text-white border-none px-12">
-              Explore Collection
-            </Button>
-          </Link>
-        </div>
-      </div>
-    </section>
+    <div className="grid grid-cols-1 md:grid-cols-2">
+      <Link href="/collections/trending-1" className="relative aspect-[16/9] block overflow-hidden group">
+        <Image
+          src="https://rubans.in/cdn/shop/files/Banner_1_2709d7ca-b8aa-4438-b47f-44912dd17495.png?v=1738792498"
+          alt="Promotional Banner 1"
+          fill
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </Link>
+      <Link href="/collections/trending-2" className="relative aspect-[16/9] block overflow-hidden group">
+        <Image
+          src="https://rubans.in/cdn/shop/files/Banner_2_b86067cd-2f83-4ebf-8e41-b6d927b363df.png?v=1738792310"
+          alt="Promotional Banner 2"
+          fill
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      </Link>
+    </div>
   );
 };

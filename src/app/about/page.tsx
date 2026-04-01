@@ -1,79 +1,73 @@
 import React from 'react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { Section } from '@/components/layout/Section';
 import Image from 'next/image';
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-white font-poppins">
       <Navbar />
       
-      <div className="pt-48 pb-24 bg-beige/10">
-        <div className="container-custom text-center">
-          <span className="text-gold font-bold uppercase tracking-[0.4em] mb-6 block text-xs">Our Heritage</span>
-          <h1 className="text-5xl lg:text-7xl font-serif tracking-tight text-brand-dark">
-            Our Story <span className="italic font-light lowercase">at</span> Orvexa
+      {/* Header */}
+      <div className="pt-24 lg:pt-32 pb-12">
+        <div className="container-custom px-4 text-center">
+          <h1 className="text-[24px] lg:text-[32px] font-bold uppercase tracking-[0.3em] text-black">
+            ABOUT US
           </h1>
-          <div className="mt-8 h-px w-32 bg-gold/30 mx-auto" />
+          <div className="mt-4 h-1 w-12 bg-black mx-auto" />
         </div>
       </div>
 
-      <Section className="py-20 lg:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="relative aspect-square lg:aspect-4/5 bg-beige overflow-hidden">
-            <Image
-              src="/images/about_craft.png"
-              alt="Our Craftsmanship"
-              fill
-              className="object-cover"
-              priority
-            />
+      {/* Main Content */}
+      <div className="container-custom px-4 lg:px-10 py-12 max-w-5xl mx-auto">
+        <div className="space-y-12">
+          {/* Top Image */}
+          <div className="relative aspect-[21/9] w-full overflow-hidden bg-gray-50">
+             {/* Using a premium Rubans-style wide banner */}
+             <Image 
+                src="https://rubans.in/cdn/shop/files/Picture_1.png?v=1738763520"
+                alt="Orvexa Brand"
+                fill
+                className="object-cover"
+             />
           </div>
-          <div className="space-y-10 lg:pl-12">
-            <h2 className="text-4xl lg:text-6xl font-serif text-brand-dark leading-tight">
-              Crafting Elegance <br /> 
-              <span className="italic font-light text-gold">Since 2026</span>
-            </h2>
-             <p className="text-gray-500 text-lg leading-relaxed font-light tracking-wide">
-              Orvexa was born out of a passion for making fine jewellery accessible to every woman. We believe that elegance shouldn't be reserved for special occasions; it should be a part of your everyday life.
-            </p>
-            <p className="text-gray-500 text-lg leading-relaxed font-light tracking-wide">
-              Our pieces are carefully curated and hand-picked to ensure they meet the highest standards of quality and design. From traditional temple jewellery to modern minimalist pieces, every Orvexa creation tells a story of artistry and empowerment.
-            </p>
-            <div className="grid grid-cols-2 gap-8 pt-6">
-              <div className="space-y-2">
-                <span className="text-4xl font-bold text-gold">20k+</span>
-                <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Happy Customers</p>
-              </div>
-              <div className="space-y-2">
-                <span className="text-4xl font-bold text-gold">500+</span>
-                <p className="text-xs font-bold uppercase tracking-widest text-gray-500">Unique Designs</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Section>
 
-      {/* Vision & Values */}
-      <section className="bg-brand-dark py-20 lg:py-32 text-white">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div className="space-y-6">
-              <h3 className="text-xl font-bold uppercase tracking-[0.2em] text-gold">Our Vision</h3>
-              <p className="text-gray-400 leading-relaxed">To be the global leader in premium imitation jewellery, empowering women to express their unique style.</p>
+          {/* Story Text */}
+          <div className="space-y-8 text-center lg:text-left">
+            <h2 className="text-[20px] font-bold uppercase tracking-widest text-black mb-6">Our Story</h2>
+            <div className="space-y-6 text-[14px] text-gray-600 leading-[1.8] tracking-wide uppercase">
+              <p>
+                Orvexa Group Pvt Ltd was formed with a passion for serving people with the latest trend-setting Fashion Jewellery Accessories. In the year 2012, Orvexa created a milestone by launching its first flagship jewellery store in the heart of Bangalore.
+              </p>
+              <p>
+                Over the years, Orvexa has expanded its presence across multiple cities, including Hyderabad and Cochin. We ventured into online jewellery shopping to make it a one-stop destination for all your imitation jewellery and accessory requirements. Headquartered in Bangalore, India, Orvexa offers a wide range of accessories from head to toe at very affordable prices.
+              </p>
+              <p>
+                Our focus is to have a strong global presence and become the most loved Fashion Brand in the world. Orvexa offers both ethnic and western jewellery which are stylish, classy, trendy, and have a traditional touch. Our energetic and efficient team goes through the humongous task of selecting from thousands of accessories—from rings, earrings, necklaces, bracelets, bangles, and anklets to nose pins and head jewellery—based on season, style, trend, and quality.
+              </p>
+              <p>
+                We have a talented in-house creative team that churns out new designs every month, featuring multiple collections each year to fulfill the accessory needs of every woman. Every piece of Orvexa Jewellery is unique, handpicked, and quality checked because we believe you deserve the best.
+              </p>
             </div>
-            <div className="space-y-6">
-              <h3 className="text-xl font-bold uppercase tracking-[0.2em] text-gold">Our Mission</h3>
-              <p className="text-gray-400 leading-relaxed">To provide exceptionally crafted, high-quality jewellery that celebrates every woman's journey with grace.</p>
+          </div>
+
+          {/* Stats/Vision */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 pt-10 border-t border-gray-100 text-center">
+            <div className="space-y-4">
+              <h3 className="text-[16px] font-bold uppercase tracking-widest text-black">Our Vision</h3>
+              <p className="text-[13px] text-gray-500 leading-relaxed uppercase tracking-widest">
+                To be the global leader in premium fashion jewellery, empowering women to express their unique style with confidence and grace.
+              </p>
             </div>
-            <div className="space-y-6">
-              <h3 className="text-xl font-bold uppercase tracking-[0.2em] text-gold">Our Promise</h3>
-              <p className="text-gray-400 leading-relaxed">Quality, transparency, and a customer experience that's as premium as our jewellery.</p>
+            <div className="space-y-4">
+              <h3 className="text-[16px] font-bold uppercase tracking-widest text-black">Our Promise</h3>
+              <p className="text-[13px] text-gray-500 leading-relaxed uppercase tracking-widest">
+                Quality, transparency, and a customer experience that is as premium as our jewellery. We handpick every stone and inspect every link.
+              </p>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       <Footer />
     </main>

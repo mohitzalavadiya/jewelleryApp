@@ -5,30 +5,40 @@ import { CategoryCard } from '@/components/product/CategoryCard';
 const categories = [
   {
     name: 'Earrings',
-    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=800&auto=format&fit=crop',
-    href: '/category/earrings'
+    image: '/assets/images/banners/trend_2_hover.jpg',
+    href: '/collections/earrings'
+  },
+  {
+    name: 'Jewellery Set',
+    image: '/assets/images/banners/trend_1_hover.jpg',
+    href: '/collections/jewellery-sets'
   },
   {
     name: 'Necklaces',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=600&auto=format&fit=crop',
-    href: '/category/necklaces'
-  },
-  {
-    name: 'Bangles',
-    image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=600&auto=format&fit=crop',
-    href: '/category/bangles'
+    image: '/assets/images/banners/trend_3_hover.jpg',
+    href: '/collections/necklaces-and-pendants'
   },
   {
     name: 'Rings',
-    image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=600&auto=format&fit=crop',
-    href: '/category/rings'
+    image: '/assets/images/banners/trend_4_hover.jpg',
+    href: '/collections/rings'
+  },
+  {
+    name: 'Wristwear',
+    image: '/assets/images/banners/trend_5_hover.jpg',
+    href: '/collections/wristwear'
+  },
+  {
+    name: 'Head Jewellery',
+    image: '/assets/images/banners/trend_6_hover.jpg',
+    href: '/collections/all'
   }
 ];
 
 export const CategorySection = () => {
   return (
-    <Section title="Shop By Category" subtitle="Collections">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <Section title="SHOP BY CATEGORY">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
         {categories.map((cat) => (
           <CategoryCard key={cat.name} {...cat} />
         ))}

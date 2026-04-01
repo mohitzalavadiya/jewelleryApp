@@ -3,18 +3,17 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, Search, Menu, X, Heart } from 'lucide-react';
+import { ShoppingBag, Search, Menu, X, Heart, Zap, User } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { cn } from '@/utils/cn';
 
 const navLinks = [
   { name: 'Home', href: '/' },
-  { name: 'Earrings', href: '/category/earrings' },
-  { name: 'Necklaces', href: '/category/necklaces' },
-  { name: 'Bangles', href: '/category/bangles' },
-  { name: 'Rings', href: '/category/rings' },
-  { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/contact' },
+  { name: 'What\'s New', href: '/collections/whats-new' },
+  { name: 'Best Sellers', href: '/collections/best-seller' },
+  { name: 'Earrings', href: '/collections/earrings' },
+  { name: 'Necklaces', href: '/collections/necklaces' },
+  { name: 'Collections', href: '/collections' },
 ];
 
 export const Navbar = () => {
@@ -31,134 +30,125 @@ export const Navbar = () => {
   }, []);
 
   return (
-    <nav
-      className={cn(
-        'fixed left-0 right-0 z-50 transition-all duration-700 w-full px-4',
-        isScrolled ? 'top-4' : 'top-10'
-      )}
-    >
-      <div className={cn(
-        "container-custom transition-all duration-700 mx-auto transform-gpu",
-        isScrolled 
-          ? "bg-white/80 backdrop-blur-xl shadow-luxury py-4 px-10 rounded-full border border-white/20" 
-          : "bg-transparent py-6 px-4"
-      )}>
-        <div className="flex items-center justify-between">
-          {/* Mobile Menu Button */}
-          <button
-            className={cn(
-              "lg:hidden p-2 transition-colors duration-500",
-              isScrolled ? "text-brand-dark" : "text-white"
-            )}
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-
-          {/* Logo */}
-          <Link href="/" className="flex flex-col items-center group/logo mx-12">
-            <span className={cn(
-              "font-serif tracking-[0.3em] transition-all duration-700 group-hover/logo:tracking-[0.5em]",
-              isScrolled ? "text-xl text-brand-dark" : "text-3xl text-white"
-            )}>
-              ORVEXA
-            </span>
-            <span className="text-[8px] tracking-[0.8em] text-gold uppercase mt-1">Jewellery</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-10">
-            {navLinks.slice(1, 5).map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={cn(
-                  "text-[11px] font-bold uppercase tracking-[0.25em] transition-all duration-500 relative group/link",
-                  isScrolled ? "text-brand-dark hover:text-gold" : "text-white hover:text-gold"
-                )}
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover/link:w-full" />
-              </Link>
-            ))}
-          </div>
-
-          {/* Icons */}
-          <div className="flex items-center space-x-4">
-            <button className={cn(
-              "p-2 transition-all duration-500 hover:scale-110",
-              isScrolled ? "text-brand-dark hover:text-gold" : "text-white hover:text-gold"
-            )}>
-              <Search size={20} />
-            </button>
-            <Link href="/wishlist" className={cn(
-              "hidden sm:block p-2 transition-all duration-500 hover:scale-110",
-              isScrolled ? "text-brand-dark hover:text-gold" : "text-white hover:text-gold"
-            )}>
-              <motion.div whileHover={{ scale: 1.2 }} whileTap={{ scale: 0.9 }}>
-                <Heart size={20} />
-              </motion.div>
-            </Link>
-            <button 
-              onClick={() => setIsCartOpen(true)}
-              className={cn(
-                "p-2 transition-all duration-500 hover:scale-110 relative",
-                isScrolled ? "text-brand-dark hover:text-gold" : "text-white hover:text-gold"
-              )}
-            >
-              <ShoppingBag size={20} />
-              <AnimatePresence>
-                {cartCount > 0 && (
-                  <motion.span 
-                    key={cartCount}
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.5, opacity: 0 }}
-                    className="absolute top-0 right-0 h-4 w-4 bg-gold text-white text-[10px] flex items-center justify-center rounded-full shadow-sm"
-                  >
-                    {cartCount}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </button>
-          </div>
-        </div>
+    <>
+      {/* Top Banner (Announcement Bar) */}
+      <div className="bg-red text-white text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase py-2 text-center w-full z-50 relative animate-pulse-slow">
+        Buy 2 Get 2 Free - Use Code: B2G2
       </div>
 
-      {/* Mobile Menu Overlay */}
-      <div
+      <nav
         className={cn(
-          'fixed inset-0 bg-white z-40 lg:hidden transform transition-transform duration-300 ease-in-out',
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+          'sticky left-0 right-0 z-40 transition-all duration-300 w-full bg-white border-b border-gray-100 top-0',
+          isScrolled ? 'shadow-md bg-white/95 backdrop-blur-sm' : 'shadow-sm'
         )}
       >
-        <div className="flex flex-col h-full pt-20 px-6">
-          <button
-            className="absolute top-5 right-5 p-2 text-brand-dark"
-            onClick={() => setIsOpen(false)}
-          >
-            <X size={24} />
-          </button>
-          
-          <div className="flex flex-col space-y-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-lg font-medium uppercase tracking-widest text-brand-dark border-b border-beige pb-2"
-                onClick={() => setIsOpen(false)}
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Row 1: Logo & Icons */}
+          <div className="flex items-center justify-between h-16 lg:h-16">
+            {/* Left: Hamburger (Visible on all screens for mega-menu) */}
+            <div className="flex-1 flex items-center justify-start">
+              <button
+                className="p-2 text-black hover:text-red transition-all"
+                onClick={() => setIsOpen(!isOpen)}
+                aria-label="Menu"
               >
+                {isOpen ? <X size={26} strokeWidth={1.5} /> : <Menu size={26} strokeWidth={1.5} />}
+              </button>
+            </div>
+
+            {/* Center: Logo */}
+            <div className="flex-1 flex justify-center items-center">
+              <Link href="/" className="flex flex-col items-center">
+                <span className="font-serif italic text-3xl md:text-4xl font-light tracking-widest text-black hover:opacity-80 transition-opacity">
+                  Orvexa
+                </span>
+              </Link>
+            </div>
+
+            {/* Right: Icons */}
+            <div className="flex-1 flex items-center justify-end space-x-2 sm:space-x-4">
+              <Link href="/pages/rewards" className="p-1 pb-1 text-black hover:text-red transition-colors relative" title="Rewards">
+                <Zap size={22} strokeWidth={1.5} className="text-amber-500" fill="currentColor" />
+              </Link>
+              <button className="p-1 text-black hover:text-red transition-colors" title="Search">
+                <Search size={22} strokeWidth={1.5} />
+              </button>
+              <Link href="/account" className="hidden md:block p-1 text-black hover:text-red transition-colors" title="Account">
+                <User size={22} strokeWidth={1.5} />
+              </Link>
+              <Link href="/pages/wishlist" className="p-1 text-black hover:text-red transition-colors relative" title="Wishlist">
+                <Heart size={22} strokeWidth={1.5} />
+                <span className="absolute top-1 right-1 h-2 w-2 bg-red rounded-full ring-2 ring-white"></span>
+              </Link>
+              <button 
+                onClick={() => setIsCartOpen(true)}
+                className="p-1 text-black hover:text-red transition-colors relative"
+                title="Cart"
+              >
+                <ShoppingBag size={22} strokeWidth={1.5} />
+                <AnimatePresence>
+                  {cartCount > 0 && (
+                    <motion.span 
+                      key={cartCount}
+                      initial={{ scale: 0.5, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.5, opacity: 0 }}
+                      className="absolute -top-1 -right-1 h-4 w-4 bg-red text-white text-[9px] font-bold flex items-center justify-center rounded-full"
+                    >
+                      {cartCount}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </button>
+            </div>
+          </div>
+
+          {/* Row 2: Category Links (Desktop Only) */}
+          <div className="hidden lg:flex items-center justify-center h-10 border-t border-gray-50">
+            <div className="flex items-center gap-8 xl:gap-12">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="text-[11px] font-semibold uppercase tracking-widest text-black hover:text-red transition-all relative group py-2"
+                >
+                  {link.name}
+                  <span className="absolute bottom-1 left-0 w-0 h-0.5 bg-red transition-all duration-300 group-hover:w-full"></span>
+                </Link>
+              ))}
+          </div>
+          </div>
+        </div>
+
+        {/* Mobile Menu Overlay */}
+        <div
+          className={cn(
+            'fixed inset-0 top-[96px] bg-white z-30 lg:hidden transform transition-transform duration-300 ease-in-out border-t border-gray-100 overflow-y-auto pb-32',
+            isOpen ? 'translate-x-0' : '-translate-x-full'
+          )}
+        >
+          <div className="flex flex-col h-full pt-4 px-6 gap-6">
+            {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="text-[13px] font-medium uppercase tracking-widest text-black border-b border-gray-100 pb-4"
+                  onClick={() => setIsOpen(false)}
+                >
                 {link.name}
               </Link>
             ))}
-          </div>
-          
-          <div className="mt-auto mb-10 text-center">
-            <p className="text-sm text-gray-500 mb-4 tracking-widest uppercase">Visit Us</p>
-            <p className="text-brand-dark">Premium Jewellery for the Modern Woman</p>
+            <div className="mt-8 space-y-4">
+              <Link href="/account" className="flex items-center gap-3 text-[13px] font-medium uppercase text-black" onClick={() => setIsOpen(false)}>
+                <User size={18} /> My Account
+              </Link>
+              <Link href="/pages/rewards" className="flex items-center gap-3 text-[13px] font-medium uppercase text-black" onClick={() => setIsOpen(false)}>
+                <Zap size={18} /> Rewards
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </>
   );
 };

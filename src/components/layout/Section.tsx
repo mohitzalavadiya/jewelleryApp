@@ -17,21 +17,21 @@ export const Section: React.FC<SectionProps> = ({
   centered = true,
 }) => {
   return (
-    <section className={cn('py-10 lg:py-16', className)}>
-      <div className="container-custom">
+    <section className={cn('py-12 lg:py-20 bg-white', className)}>
+      <div className="container-custom px-4 lg:px-10">
         {(title || subtitle) && (
-          <div className={cn('mb-12 lg:mb-16', centered ? 'text-center' : 'text-left')}>
-            {subtitle && (
-              <span className="text-gold text-sm font-bold uppercase tracking-[0.3em] mb-4 block">
-                {subtitle}
-              </span>
-            )}
+          <div className={cn('mb-12', centered ? 'text-center' : 'text-left')}>
             {title && (
-              <h2 className="text-3xl lg:text-5xl font-bold text-brand-dark uppercase tracking-widest leading-tight">
+              <h2 className="text-[20px] lg:text-[24px] font-bold text-black tracking-[0.3em] uppercase">
                 {title}
               </h2>
             )}
-            <div className={cn('mt-6 h-1 w-20 bg-gold', centered ? 'mx-auto' : '')} />
+            {title && centered && <div className="mt-4 h-[2px] w-16 bg-black mx-auto" />}
+            {subtitle && (
+              <span className="text-gray-500 text-xs font-bold uppercase tracking-[0.2em] mt-2 block">
+                {subtitle}
+              </span>
+            )}
           </div>
         )}
         {children}

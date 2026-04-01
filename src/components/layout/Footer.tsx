@@ -1,75 +1,115 @@
+'use client';
+
 import React from 'react';
 import Link from 'next/link';
-import { Facebook, Instagram, Twitter, MapPin, Phone, Mail } from 'lucide-react';
+import { Facebook, Instagram, Youtube, Pin as Pinterest, Linkedin } from 'lucide-react';
+
+const footerLinks = {
+  care: [
+    { name: 'Track Your Order', href: '/pages/track-order' },
+    { name: 'Shipping Policy', href: '/pages/shipping-policy' },
+    { name: 'Terms And Conditions', href: '/pages/terms-and-conditions' },
+    { name: 'Return Policy', href: '/pages/return-policy' },
+    { name: 'Privacy Policy', href: '/pages/privacy-policy' },
+    { name: 'Exchange/ Return', href: '/pages/exchange-return' },
+    { name: 'Sitemap', href: '/pages/sitemap' },
+  ],
+  popular: [
+    { name: 'Rings For Women', slug: 'rings' },
+    { name: 'Earrings For Women', slug: 'earrings' },
+    { name: 'Bracelet For Women', slug: 'wristwear' },
+    { name: 'Pendants For Women', slug: 'necklaces-and-pendants' },
+    { name: 'Necklaces For Women', slug: 'necklaces-and-pendants' },
+    { name: 'Gold Mangalsutra', slug: 'gold-mangalsutra' },
+    { name: 'Diamond Mangalsutra', slug: 'diamond-mangalsutra' },
+    { name: 'South Indian Mangalsutra', slug: 'mangalsutra' },
+    { name: 'Traditional Mangalsutra', slug: 'mangalsutra' },
+    { name: 'Gold Necklace', slug: 'gold-necklace' },
+    { name: 'Diamond Necklace', slug: 'diamond-necklace' },
+    { name: 'Choker Necklace', slug: 'choker-necklace' },
+    { name: 'Pearl Necklace', slug: 'pearl-necklace' },
+    { name: 'Emerald Necklace', slug: 'emerald-necklace' }
+  ]
+};
 
 export const Footer = () => {
   return (
-    <footer className="bg-brand-dark text-white pt-16 pb-8">
-      <div className="container-custom">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* Brand Column */}
+    <footer className="bg-white text-black pt-16 pb-8 border-t border-gray-100 font-poppins">
+      <div className="container-custom px-4 lg:px-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
+          
+          {/* Care Section */}
           <div className="space-y-6">
-            <Link href="/" className="inline-block group/logo">
-              <span className="text-2xl font-serif tracking-[0.3em] text-white group-hover/logo:tracking-[0.5em] transition-all duration-700">ORVEXA</span>
-              <p className="text-[8px] tracking-[0.8em] text-gold uppercase mt-1">Jewellery</p>
-            </Link>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-              Orvexa brings you the finest imitation and artificial jewellery, designed to make every woman feel powerful and beautiful.
-            </p>
-            <div className="flex space-x-4">
-              <Link href="#" className="hover:text-gold transition-colors"><Instagram size={20} /></Link>
-              <Link href="#" className="hover:text-gold transition-colors"><Facebook size={20} /></Link>
-              <Link href="#" className="hover:text-gold transition-colors"><Twitter size={20} /></Link>
+            <h4 className="text-[14px] font-bold uppercase tracking-[0.2em] mb-8">CARE</h4>
+            <ul className="space-y-4 text-[11px] font-bold text-gray-500 tracking-widest uppercase">
+              {footerLinks.care.map((link) => (
+                <li key={link.name}>
+                  <Link href={link.href} className="hover:text-black transition-colors">{link.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Section */}
+          <div className="space-y-6">
+            <h4 className="text-[14px] font-bold uppercase tracking-[0.2em] mb-8 text-black">CONTACT US</h4>
+            <div className="space-y-4 text-[11px] font-bold text-gray-500 tracking-widest uppercase leading-loose">
+              <p>For any queries, please reach out to us between 10:30 AM to 5:30 PM, Monday to Saturday.</p>
+              <p className="text-black">WhatsApp here: +91-8050556004</p>
+              <p className="text-black">help@orvexa.com</p>
+              <p className="normal-case tracking-normal pt-2">
+                Orvexa Fashions Pvt Ltd, <br />
+                No 237, 2nd Cross, 7th Main, <br />
+                BTM Layout 2nd Stage, <br />
+                Bangalore, Karnataka - 560076, India
+              </p>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-sm font-bold mb-8 uppercase tracking-[0.3em] text-gold">Shop</h4>
-            <ul className="space-y-4 text-[13px] text-gray-400 font-light tracking-wide">
-              <li><Link href="/category/earrings" className="hover:text-gold transition-colors duration-300">Earrings</Link></li>
-              <li><Link href="/category/necklaces" className="hover:text-gold transition-colors duration-300">Necklaces</Link></li>
-              <li><Link href="/category/bangles" className="hover:text-gold transition-colors duration-300">Bangles</Link></li>
-              <li><Link href="/category/rings" className="hover:text-gold transition-colors duration-300">Rings</Link></li>
-            </ul>
-          </div>
-
-          {/* Information */}
-          <div>
-            <h4 className="text-lg font-semibold mb-6 uppercase tracking-widest text-gold">Information</h4>
-            <ul className="space-y-4 text-sm text-gray-400">
-              <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
-              <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Shipping Policy</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Terms of Service</Link></li>
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="text-sm font-bold mb-8 uppercase tracking-[0.3em] text-gold">Get in Touch</h4>
-            <ul className="space-y-4 text-[13px] text-gray-400 font-light tracking-wide">
-              <li className="flex items-start space-x-3">
-                <MapPin size={16} className="text-gold shrink-0 mt-0.5" />
-                <span>123 Jewellery Lane, Surat, Gujarat, India</span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <Phone size={16} className="text-gold shrink-0" />
-                <span>+91 98765 43210</span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <Mail size={16} className="text-gold shrink-0" />
-                <span>hello@orvexa.com</span>
-              </li>
-            </ul>
+          {/* Newsletter Section */}
+          <div className="space-y-6">
+            <h4 className="text-[14px] font-bold uppercase tracking-[0.2em] mb-8">NEWSLETTER</h4>
+            <div className="space-y-6">
+              <p className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-4">
+                Subscribe to get special offers, free giveaways, and once-in-a-lifetime deals.
+              </p>
+              <div className="flex border-b border-black pb-2">
+                <input 
+                  type="email" 
+                  placeholder="ENTER YOUR EMAIL"
+                  className="bg-transparent border-none w-full text-[11px] focus:outline-none uppercase tracking-widest font-bold"
+                />
+                <button className="text-[10px] font-bold uppercase tracking-widest ml-4">JOIN</button>
+              </div>
+              <div className="flex space-x-6 pt-6">
+                 <Link href="#" className="text-gray-400 hover:text-black transition-colors"><Instagram size={18} /></Link>
+                 <Link href="#" className="text-gray-400 hover:text-black transition-colors"><Facebook size={18} /></Link>
+                 <Link href="#" className="text-gray-400 hover:text-black transition-colors"><Youtube size={18} /></Link>
+                 <Link href="#" className="text-gray-400 hover:text-black transition-colors"><Pinterest size={18} /></Link>
+                 <Link href="#" className="text-gray-400 hover:text-black transition-colors"><Linkedin size={18} /></Link>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 uppercase tracking-widest">
-          <p>© 2026 Orvexa Jewellery. All rights reserved.</p>
+        {/* Popular Searches Section (SEO Footer) */}
+        <div className="border-t border-gray-100 py-12">
+            <h4 className="text-[11px] font-bold uppercase tracking-widest text-black mb-6">Popular Searches</h4>
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              {footerLinks.popular.map((item) => (
+                <Link key={item.name} href={`/collections/${item.slug}`} className="text-[10px] text-gray-400 uppercase tracking-widest hover:text-black transition-colors">
+                  {item.name} <span className="ml-2 text-gray-200">|</span>
+                </Link>
+              ))}
+            </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+          <p>© 2026 Orvexa All rights reserved.</p>
           <div className="mt-4 md:mt-0 flex space-x-6">
-            <p>Made with Love</p>
-            <p>Privacy Policy</p>
+            <p>Secure SSL Payment Layer</p>
+            <p>CIN - U17299KA2016PTC096551</p>
           </div>
         </div>
       </div>
