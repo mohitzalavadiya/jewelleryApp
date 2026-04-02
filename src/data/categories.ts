@@ -1,4 +1,13 @@
-export const categories = [
+export interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  image: string;
+  isTextCircle: boolean;
+  bgColor?: string;
+}
+
+export const categories: Category[] = [
   {
     id: 'whats-new',
     name: "WHAT'S NEW",
